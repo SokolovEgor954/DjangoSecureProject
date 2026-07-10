@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+{% load cache %}
+<html>
+<head>
+    <title>Блог</title>
+</head>
+<body>
+    <div style="display: flex;">
+        <div style="width: 200px; background: #f0f0f0; padding: 10px;">
+            {% cache 600 sidebar %}
+                <h3>Сайдбар</h3>
+                <p>Тут якась інформація, яка не часто оновлюється.</p>
+            {% endcache %}
+        </div>
+
+        <div style="padding: 10px;">
+            <h1>Усі пости</h1>
+            {% for post in post_list %}
+                <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+                <p>Автор: {{ post.author.username }} | {{ post.created_at }}</p>
+                <hr>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
